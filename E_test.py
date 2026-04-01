@@ -10,7 +10,7 @@ ENCODER_PIN = 22
 # IMPORTANT: We doubled this! 20 physical slots * 2 edges (on/off) = 40 ticks
 PULSES_PER_REV = 40.0        
 WHEEL_DIAMETER_METERS = 0.065 
-
+.
 # Math
 CIRCUMFERENCE = math.pi * WHEEL_DIAMETER_METERS
 METERS_PER_CLICK = CIRCUMFERENCE / PULSES_PER_REV

@@ -2,7 +2,7 @@
 import socket
 import subprocess
 import os
-import time
+import time.
 
 def get_ip():
     """Returns the primary local IP address of the Pi."""

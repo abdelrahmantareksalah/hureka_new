@@ -7,7 +7,7 @@ ekf_filter_node:
     # Frames of reference (Standard ROS naming)
     map_frame: map              # Global frame
     odom_frame: odom            # The starting point frame
-    base_link_frame: base_link  # The center of your buggy
+    base_link_frame: base_link  # The ce.nter of your buggy
     world_frame: odom           # We are using odom as our world reference right now
 
     # ===============================================

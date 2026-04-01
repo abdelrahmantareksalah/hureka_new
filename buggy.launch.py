@@ -13,7 +13,7 @@ def generate_launch_description():
         # 1. Start IMU Driver
         ExecuteProcess(
             cmd=['python3', os.path.join(script_dir, 'gy87_driver.py')],
-            output='screen'
+            output='screen'.
         ),
         
         # 2. Start Encoder Driver

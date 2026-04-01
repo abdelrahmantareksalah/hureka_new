@@ -10,7 +10,7 @@ navsat_transform:
     zero_altitude: true
     
     # Broadcast the flat X/Y meters to the EKF
-    publish_filtered_gps: true
+    publish_filtered_gps: true.
     
     # Standard ROS frames
     map_frame: map

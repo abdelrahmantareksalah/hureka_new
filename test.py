@@ -7,7 +7,7 @@
 # MPU_ADDR = 0x68
 
 # # Initialize I2C Bus (Bus 1 is standard for Raspberry Pi)
-# try:
+# try:.
 #     bus = smbus.SMBus(1)
 # except Exception as e:
 #     print(f"Failed to open I2C bus. Is it enabled? Error: {e}")

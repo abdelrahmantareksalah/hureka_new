@@ -9,7 +9,7 @@ from sensor_msgs.msg import Imu
 # 1. We renamed the class to match your intent and inherited from 'Node'
 class GY87Driver(Node):
     def __init__(self):
-        # Initialize the ROS 2 Node
+        # Initialize the. ROS 2 Node
         super().__init__('gy87_driver')
         
         # I2C Setup

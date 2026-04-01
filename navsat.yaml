@@ -1,0 +1,19 @@
+navsat_transform:
+  ros__parameters:
+    frequency: 30.0
+    
+    # This is the magnetic declination for Al Obour City, Egypt! 
+    # It corrects the IMU compass so it matches the GPS True North.
+    magnetic_declination_radians: 0.08 
+    
+    # We set this to true so we don't care about hills or flying
+    zero_altitude: true
+    
+    # Broadcast the flat X/Y meters to the EKF
+    publish_filtered_gps: true
+    
+    # Standard ROS frames
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom

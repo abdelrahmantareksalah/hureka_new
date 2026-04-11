@@ -7,7 +7,7 @@ ekf_filter_node:
     # Frames of reference (Standard ROS naming)
     map_frame: map              # Global frame
     odom_frame: odom            # The starting point frame
-    base_link_frame: base_link  # The ce.nter of your buggy
+    base_link_frame: base_link  # The center of your buggy
     world_frame: odom           # We are using odom as our world reference right now
 
     # ===============================================
@@ -36,10 +36,11 @@ ekf_filter_node:
     
     # What data from the IMU do we trust?
     imu0_config: [false, false, false,
-                  true,  true,  true,    # We trust the IMU for Roll, Pitch, and Yaw (Heading)
+                  false, false, true,    # We trust the IMU for TRUE YAW (from Magnetometer)
                   false, false, false,
-                  false, false, true,    # We trust the IMU for rotational speed (Yaw velocity)
-                  false, false, false]
+                  false, false, true,    # We trust the IMU for rotational speed (Yaw velocity over Gyro)
+                  false, false, false]   # We ignore acceleration because it drifts easily on cheap IMUs
                   
     imu0_differential: false
-    imu0_relative: true # Starts the heading at 0 degrees when you turn the buggy on
+    # We set relative to false so it respects the absolute magnetic north from the magnetometer
+    imu0_relative: false

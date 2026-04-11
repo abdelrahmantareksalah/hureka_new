@@ -35,8 +35,7 @@ class ArduinoBridge(Node):
         super().__init__('arduino_bridge_node')
         
         # --- 1. NETWORK & ROSBRIDGE SETUP (Same as before) ---
-        self.get_logger().info("Cleaning up zombie rosbridge processes...")
-        os.system("fuser -k 9090/tcp >/dev/null 2>&1")
+        # --- 1. NETWORK & ROSBRIDGE SETUP ---
         real_ip = get_ip()
         win_ip = get_windows_ip()
         
@@ -51,9 +50,7 @@ class ArduinoBridge(Node):
         print(f"\n📱 PHONE CONNECTION URL: ws://{win_ip}:9090", flush=True)
         print("="*60 + "\n", flush=True)
         
-        self.get_logger().info("Launching ROSBridge WebSocket...")
-        cmd = ["ros2", "launch", "rosbridge_server", "rosbridge_websocket_launch.xml"]
-        self.bridge_process = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        self.get_logger().info("ROSBridge WebSocket is now handled by the main launch file!")
         
         # --- 2. START ARDUINO SERIAL LINK ---
         self.serial_port = None
@@ -208,8 +205,6 @@ class ArduinoBridge(Node):
         self.send_motor_cmd(0, 0, 0)
         if self.serial_port:
             self.serial_port.close()
-        if hasattr(self, 'bridge_process'):
-            self.bridge_process.terminate()
         os.system("fuser -k 9090/tcp >/dev/null 2>&1")
 
 def main(args=None):

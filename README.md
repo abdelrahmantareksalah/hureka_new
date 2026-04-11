@@ -5,6 +5,13 @@ This repository contains the ROS 2 workspace packages and hardware drivers for t
 This codebase supports a **Dual Architecture** so you can pick your exact hardware configuration.
 
 ---
+## To Do
+1. add gps calibration 
+leave it a stationary postion 
+then translate to utm 
+then calulcate CEP and 2DRMS (Circular error probable) and (2D Root Mean Square)
+
+
 
 ## 🏗️ Supported Architectures
 
@@ -76,3 +83,6 @@ netsh interface portproxy add v4tov4 listenport=9090 listenaddress=0.0.0.0 conne
 `sudo apt update && sudo apt install ros-<distro>-robot-localization ros-<distro>-rosbridge-suite -y`
 3. Launch!
 `ros2 launch buggy_arduino.launch.py`
+
+
+

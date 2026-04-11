@@ -22,7 +22,7 @@ def generate_launch_description():
             output='screen'
         ),
 
-        # 3. Start GPS Translator (This IS a formal ROS node, so we keep Node)
+        # 3. Start GPS Translator (Formal ROS node)
         Node(
             package='robot_localization',
             executable='navsat_transform_node',
@@ -32,7 +32,7 @@ def generate_launch_description():
             remappings=[('gps/fix', '/flutter/gps'), ('imu', '/imu/data_raw')]
         ),
 
-        # 4. Start EKF (This IS a formal ROS node)
+        # 4. Start EKF (Formal ROS node)
         Node(
             package='robot_localization',
             executable='ekf_node',
@@ -41,11 +41,10 @@ def generate_launch_description():
             parameters=[os.path.join(script_dir, 'ekf.yaml')]
         ),
 
-        # 5. Start Network
+        # 5. Start Network Navigator (pure Pi GPIO control)
         ExecuteProcess(
-            cmd=['python3', os.path.join(script_dir, 'network.py')],
+            cmd=['python3', os.path.join(script_dir, 'network_navigator.py')],
             output='screen'
         )
-
 
     ])

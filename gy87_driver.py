@@ -11,23 +11,32 @@ class GY87Driver(Node):
         super().__init__('gy87_driver')
         
         # 1. I2C Setup
-        self.bus = smbus.SMBus(1)
+        try:
+            self.bus = smbus.SMBus(1)
+        except Exception as e:
+            self.get_logger().error(f"Failed to open I2C bus: {e}")
+            raise SystemExit
+        
         self.MPU_ADDR = 0x68 
         self.MAG_ADDR = 0x1E
         
         # Wake up MPU
-        self.bus.write_byte_data(self.MPU_ADDR, 0x6B, 0x00)
-        
+        try:
+            self.bus.write_byte_data(self.MPU_ADDR, 0x6B, 0x00)
+        except OSError as e:
+            self.get_logger().error(f"Failed to initialize MPU6050: {e}. Check I2C connection & addresses.")
+            raise SystemExit
+
         # --- ENABLE MPU6050 DIGITAL LOW PASS FILTER (DLPF) ---
-        # Register 0x1A (CONFIG). Value 0x05 = 10Hz LPF. Value 0x04 = 20Hz. Value 0x06 = 5Hz.
         self.bus.write_byte_data(self.MPU_ADDR, 0x1A, 0x05) 
         
         # --- ENABLE MAGNETOMETER (HMC5883L) ---
-        # Bypass MPU6050 I2C master so Pi can talk to Mag directly
         self.bus.write_byte_data(self.MPU_ADDR, 0x37, 0x02)
         time.sleep(0.1)
-        # Set continuous mag measurement mode
-        self.bus.write_byte_data(self.MAG_ADDR, 0x02, 0x00)
+        try:
+            self.bus.write_byte_data(self.MAG_ADDR, 0x02, 0x00)
+        except OSError as e:
+            self.get_logger().warn(f"Magnetometer initialization failed: {e}. Continuing without mag calibration.")
         
         # 2. Variables for Software Filter (EMA)
         self.alpha = 0.3  # EMA Smoothing Factor (0.0 to 1.0, lower = smoother but more lag)

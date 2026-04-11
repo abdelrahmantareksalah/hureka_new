@@ -17,11 +17,12 @@ class EncoderDriver(Node):
         self.ENCODER_PIN = 22
         
         # You had 60 physical slots. We multiply by 2 because we count the ON and the OFF!
-        self.PHYSICAL_SLOTS = 30
+        self.PHYSICAL_SLOTS = 20
+
         self.PULSES_PER_REV = self.PHYSICAL_SLOTS * 2.0 
         
-        self.WHEEL_DIAMETER = 0.0 # TODO: ENTER YOUR WHEEL DIAMETER IN METERS (e.g. 0.065 for 65mm)
-        if self.WHEEL_DIAMETER <= 0.0:
+        self.WHEEL_DIAMETER = 0.055 # TODO: ENTER YOUR WHEEL DIAMETER IN METERS (e.g. 0.065 for 65mm)
+        if self.WHEEL_DIAMETER <= 0:
             self.get_logger().error("WHEEL DIAMETER IS 0.0! Velocity calculation will be 0. Update encoder_driver.py")
         self.METERS_PER_CLICK = (math.pi * self.WHEEL_DIAMETER) / self.PULSES_PER_REV
         

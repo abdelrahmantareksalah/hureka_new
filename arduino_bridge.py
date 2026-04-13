@@ -59,7 +59,8 @@ class ArduinoBridge(Node):
 
         # Decide movement char: steering has priority
         if abs(angular_z) > 0.1 and abs(angular_z) > abs(linear_x):
-            cmd = 'L' if angular_z > 0 else 'R'
+            # Invert mapping: send 'R' for positive angular_z to turn right
+            cmd = 'R' if angular_z > 0 else 'L'
         elif linear_x > 0.1:
             cmd = 'F'
         elif linear_x < -0.1:
